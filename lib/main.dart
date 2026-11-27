@@ -15,7 +15,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'pages/login.dart';
 import 'pages/home.dart';
 import 'pages/alarm_ringing_page.dart';
@@ -34,11 +33,7 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Load environment variables (e.g., API_BASE_URL) before initializing
-  // services that depend on ApiConfig.
-  await dotenv.load(fileName: '.env');
-
-  // Initialize the service locator with AppDataSource (Supabase)
+  // Initialize the service locator with AppDataSource 
   await setupServiceLocator();
 
   // Initialize alarm notification service
