@@ -8,7 +8,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:diabetic_monitoring_app/data/cache/cache_service.dart';
+import 'package:diacare/data/cache/cache_service.dart';
 
 void main() {
   late CacheService cacheService;

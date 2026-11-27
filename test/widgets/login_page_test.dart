@@ -11,9 +11,9 @@ import 'package:mocktail/mocktail.dart';
 import 'package:get_it/get_it.dart';
 
 // Import your actual files
-import 'package:diabetic_monitoring_app/pages/login.dart';
-import 'package:diabetic_monitoring_app/domain/app_data_source.dart';
-import 'package:diabetic_monitoring_app/domain/inputs/inputs.dart';
+import 'package:diacare/pages/login.dart';
+import 'package:diacare/domain/app_data_source.dart';
+import 'package:diacare/domain/inputs/inputs.dart';
 
 // Mock classes
 class MockAppDataSource extends Mock implements AppDataSource {}

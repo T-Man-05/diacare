@@ -9,10 +9,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-import 'package:diabetic_monitoring_app/blocs/dashboard/dashboard_cubit.dart';
-import 'package:diabetic_monitoring_app/domain/app_data_source.dart';
-import 'package:diabetic_monitoring_app/domain/models/models.dart';
-import 'package:diabetic_monitoring_app/data/cache/cache_service.dart';
+import 'package:diacare/blocs/dashboard/dashboard_cubit.dart';
+import 'package:diacare/domain/app_data_source.dart';
+import 'package:diacare/domain/models/models.dart';
+import 'package:diacare/data/cache/cache_service.dart';
 
 // Mock classes
 class MockAppDataSource extends Mock implements AppDataSource {}

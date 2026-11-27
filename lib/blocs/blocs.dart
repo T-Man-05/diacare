@@ -3,7 +3,7 @@
 /// ============================================================================
 ///
 /// This file exports all BLoC and Cubit classes for easy importing.
-/// Usage: import 'package:diabetic_monitoring_app/blocs/blocs.dart';
+/// Usage: import 'package:diacare/blocs/blocs.dart';
 /// ============================================================================
 
 // Settings Cubit
