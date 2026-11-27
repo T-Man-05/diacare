@@ -11,8 +11,10 @@ Environment variables are loaded from .env file.
 """
 
 import os
-from pathlib import Path
 from datetime import timedelta
+from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 # Load environment variables from .env file
@@ -27,13 +29,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # =============================================================================
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv(
-    "SECRET_KEY",
-    "django-insecure-dev-key-change-in-production"
-)
-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "False").lower() in ("true", "1", "yes")
+
+SECRET_KEY = os.getenv("SECRET_KEY", "")
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured("SECRET_KEY must be set when DEBUG is off")
+    SECRET_KEY = "django-insecure-development-only-key-not-for-production-use"
 
 # ALLOWED_HOSTS - No wildcard in production
 _default_hosts = "localhost,127.0.0.1,10.0.2.2"
@@ -56,7 +59,6 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-
     # Third Party
     "rest_framework",
     "rest_framework_simplejwt",
@@ -64,7 +66,6 @@ INSTALLED_APPS = [
     "corsheaders",
     "django_filters",
     "drf_spectacular",
-
     # Local Apps
     "apps.users",
     "apps.health",
@@ -112,6 +113,7 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 
 if DATABASE_URL:
     import dj_database_url
+
     _default_db = dj_database_url.parse(DATABASE_URL)
     # Some environments (notably certain test runners) may access DATABASES
     # before Django has injected default DB settings like ATOMIC_REQUESTS.
@@ -230,23 +232,17 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
-
     # Permissions
-    "DEFAULT_PERMISSION_CLASSES": (
-        "rest_framework.permissions.IsAuthenticated",
-    ),
-
+    "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
     # Pagination
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
-
     # Filtering
     "DEFAULT_FILTER_BACKENDS": (
         "django_filters.rest_framework.DjangoFilterBackend",
         "rest_framework.filters.SearchFilter",
         "rest_framework.filters.OrderingFilter",
     ),
-
     # Throttling (rate limiting)
     "DEFAULT_THROTTLE_CLASSES": [
         "rest_framework.throttling.AnonRateThrottle",
@@ -256,13 +252,10 @@ REST_FRAMEWORK = {
         "anon": "100/hour",
         "user": "1000/hour",
     },
-
     # Exception handling
     "EXCEPTION_HANDLER": "utils.exception_handler.custom_exception_handler",
-
     # Schema generation
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-
     # Date/Time formats
     "DATETIME_FORMAT": "%Y-%m-%dT%H:%M:%SZ",
     "DATE_FORMAT": "%Y-%m-%d",
@@ -276,29 +269,20 @@ REST_FRAMEWORK = {
 
 SIMPLE_JWT = {
     # Token lifetimes
-    "ACCESS_TOKEN_LIFETIME": timedelta(
-        minutes=int(os.getenv("ACCESS_TOKEN_LIFETIME_MINUTES", 60))
-    ),
-    "REFRESH_TOKEN_LIFETIME": timedelta(
-        days=int(os.getenv("REFRESH_TOKEN_LIFETIME_DAYS", 7))
-    ),
-
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=int(os.getenv("ACCESS_TOKEN_LIFETIME_MINUTES", 60))),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=int(os.getenv("REFRESH_TOKEN_LIFETIME_DAYS", 7))),
     # Token rotation
     "ROTATE_REFRESH_TOKENS": True,
     "BLACKLIST_AFTER_ROTATION": True,
-
     # Algorithm
     "ALGORITHM": "HS256",
     "SIGNING_KEY": SECRET_KEY,
-
     # Headers
     "AUTH_HEADER_TYPES": ("Bearer",),
     "AUTH_HEADER_NAME": "HTTP_AUTHORIZATION",
-
     # User identification
     "USER_ID_FIELD": "id",
     "USER_ID_CLAIM": "user_id",
-
     # Token types
     "TOKEN_TYPE_CLAIM": "token_type",
 }
@@ -313,7 +297,6 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": "Backend API for DiaCare Diabetes Management Application",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
-
     # Authentication
     "SECURITY": [{"Bearer": []}],
     "APPEND_COMPONENTS": {
@@ -325,7 +308,6 @@ SPECTACULAR_SETTINGS = {
             }
         }
     },
-
     # Tags for organizing endpoints
     "TAGS": [
         {"name": "Auth", "description": "Authentication endpoints"},

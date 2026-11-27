@@ -18,12 +18,11 @@ Response Format:
 =============================================================================
 """
 
-from rest_framework.views import exception_handler
-from rest_framework.response import Response
-from rest_framework import status
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.http import Http404
-
+from rest_framework import status
+from rest_framework.response import Response
+from rest_framework.views import exception_handler
 
 # Error codes that match what the Flutter app expects
 ERROR_CODES = {
@@ -43,19 +42,19 @@ ERROR_CODES = {
 def custom_exception_handler(exc, context):
     """
     Custom exception handler that returns consistent error responses.
-    
+
     This handler wraps DRF's default exception handler and formats the
     response to match the structure expected by the Flutter app.
     """
     # Call REST framework's default exception handler first
     response = exception_handler(exc, context)
-    
+
     if response is not None:
         # Build standardized error response
         error_response = format_error_response(exc, response)
         response.data = error_response
         return response
-    
+
     # Handle Django's native exceptions that DRF doesn't catch
     if isinstance(exc, DjangoValidationError):
         return Response(
@@ -63,13 +62,13 @@ def custom_exception_handler(exc, context):
                 "success": False,
                 "error": {
                     "code": "VALIDATION_ERROR",
-                    "message": str(exc.message) if hasattr(exc, 'message') else str(exc),
-                    "details": exc.message_dict if hasattr(exc, 'message_dict') else {},
-                }
+                    "message": str(exc.message) if hasattr(exc, "message") else str(exc),
+                    "details": exc.message_dict if hasattr(exc, "message_dict") else {},
+                },
             },
-            status=status.HTTP_400_BAD_REQUEST
+            status=status.HTTP_400_BAD_REQUEST,
         )
-    
+
     if isinstance(exc, Http404):
         return Response(
             {
@@ -78,11 +77,11 @@ def custom_exception_handler(exc, context):
                     "code": "NOT_FOUND",
                     "message": "The requested resource was not found",
                     "details": {},
-                }
+                },
             },
-            status=status.HTTP_404_NOT_FOUND
+            status=status.HTTP_404_NOT_FOUND,
         )
-    
+
     # For any unhandled exception, return a generic server error
     return Response(
         {
@@ -91,9 +90,9 @@ def custom_exception_handler(exc, context):
                 "code": "SERVER_ERROR",
                 "message": "An unexpected error occurred. Please try again later.",
                 "details": {},
-            }
+            },
         },
-        status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        status=status.HTTP_500_INTERNAL_SERVER_ERROR,
     )
 
 
@@ -104,81 +103,81 @@ def format_error_response(exc, response):
     from rest_framework.exceptions import (
         AuthenticationFailed,
         NotAuthenticated,
-        PermissionDenied,
         NotFound,
-        ValidationError,
+        PermissionDenied,
         Throttled,
+        ValidationError,
     )
-    
+
     error_code = "SERVER_ERROR"
     error_message = "An error occurred"
     error_details = {}
-    
+
     # Determine error code based on exception type
     if isinstance(exc, (AuthenticationFailed, NotAuthenticated)):
         error_code = "AUTHENTICATION_FAILED"
-        error_message = str(exc.detail) if hasattr(exc, 'detail') else "Authentication failed"
-        
+        error_message = str(exc.detail) if hasattr(exc, "detail") else "Authentication failed"
+
     elif isinstance(exc, PermissionDenied):
         error_code = "PERMISSION_DENIED"
-        error_message = str(exc.detail) if hasattr(exc, 'detail') else "Permission denied"
-        
+        error_message = str(exc.detail) if hasattr(exc, "detail") else "Permission denied"
+
     elif isinstance(exc, NotFound):
         error_code = "NOT_FOUND"
-        error_message = str(exc.detail) if hasattr(exc, 'detail') else "Resource not found"
-        
+        error_message = str(exc.detail) if hasattr(exc, "detail") else "Resource not found"
+
     elif isinstance(exc, ValidationError):
         error_code = "VALIDATION_ERROR"
         error_message = "Invalid data provided"
         # Include validation details
-        if hasattr(exc, 'detail'):
+        if hasattr(exc, "detail"):
             if isinstance(exc.detail, dict):
                 error_details = exc.detail
             elif isinstance(exc.detail, list):
                 error_details = {"errors": exc.detail}
             else:
                 error_message = str(exc.detail)
-                
+
     elif isinstance(exc, Throttled):
         error_code = "RATE_LIMITED"
         wait_seconds = exc.wait
         error_message = f"Request throttled. Please wait {int(wait_seconds)} seconds."
         error_details = {"wait_seconds": wait_seconds}
-        
+
     else:
         # Generic error handling
-        if hasattr(exc, 'detail'):
+        if hasattr(exc, "detail"):
             if isinstance(exc.detail, str):
                 error_message = exc.detail
             elif isinstance(exc.detail, dict):
                 error_details = exc.detail
-                error_message = error_details.pop('detail', 'An error occurred')
-    
+                error_message = error_details.pop("detail", "An error occurred")
+
     return {
         "success": False,
         "error": {
             "code": error_code,
             "message": error_message,
             "details": error_details,
-        }
+        },
     }
 
 
 class APIException(Exception):
     """
     Base exception class for custom API exceptions.
-    
+
     Usage:
         raise APIException("VALIDATION_ERROR", "Email is already registered")
     """
-    
+
     def __init__(self, code: str, message: str, details: dict = None, status_code: int = 400):
         self.code = code
         self.message = message
         self.details = details or {}
         self.status_code = status_code
         super().__init__(message)
-    
+
     def to_response(self):
         return Response(
             {
@@ -187,7 +186,7 @@ class APIException(Exception):
                     "code": self.code,
                     "message": self.message,
                     "details": self.details,
-                }
+                },
             },
-            status=self.status_code
+            status=self.status_code,
         )
