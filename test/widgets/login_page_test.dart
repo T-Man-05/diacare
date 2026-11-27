@@ -1,44 +1,57 @@
-/// ============================================================================
-/// LOGIN PAGE WIDGET TESTS
-/// ============================================================================
-///
-/// Widget tests for the Login page UI and interactions.
-/// ============================================================================
-
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
-import 'package:get_it/get_it.dart';
-
-import 'package:diacare/pages/login.dart';
 import 'package:diacare/domain/app_data_source.dart';
 import 'package:diacare/domain/inputs/inputs.dart';
 import 'package:diacare/l10n/app_localizations.dart';
+import 'package:diacare/pages/login.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
+import 'package:mocktail/mocktail.dart';
 
-// Mock classes
 class MockAppDataSource extends Mock implements AppDataSource {}
-class MockNavigatorObserver extends Mock implements NavigatorObserver {}
+
 class FakeLoginInput extends Fake implements LoginInput {}
 
-void main() {
-  late MockAppDataSource mockDataSource;
+/// Hands the tests an already loaded [AppLocalizations]. The real delegate reads
+/// the translation JSON through the asset bundle, which cannot finish inside the
+/// fake-async zone of a widget test.
+class PreloadedLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const PreloadedLocalizationsDelegate(this.localizations);
 
-  setUpAll(() {
-    // Register fake for Route type
-    registerFallbackValue(MaterialPageRoute(builder: (_) => Container()));
+  final AppLocalizations localizations;
+
+  @override
+  bool isSupported(Locale locale) => true;
+
+  @override
+  Future<AppLocalizations> load(Locale locale) =>
+      SynchronousFuture(localizations);
+
+  @override
+  bool shouldReload(PreloadedLocalizationsDelegate old) => false;
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late MockAppDataSource dataSource;
+  late AppLocalizations l10n;
+
+  setUpAll(() async {
     registerFallbackValue(FakeLoginInput());
+    l10n = AppLocalizations(const Locale('en'));
+    await l10n.load();
   });
 
   setUp(() {
-    // Reset GetIt before each test
     final getIt = GetIt.instance;
     if (getIt.isRegistered<AppDataSource>()) {
       getIt.unregister<AppDataSource>();
     }
-    
-    mockDataSource = MockAppDataSource();
-    getIt.registerSingleton<AppDataSource>(mockDataSource);
+    dataSource = MockAppDataSource();
+    getIt.registerSingleton<AppDataSource>(dataSource);
   });
 
   tearDown(() {
@@ -48,136 +61,103 @@ void main() {
     }
   });
 
-  Widget createTestWidget({Widget? child}) {
-    return MaterialApp(
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      supportedLocales: const [Locale('en'), Locale('fr'), Locale('ar')],
-      home: child ?? const LoginScreen(),
+  Future<void> pumpLogin(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(900, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: [
+          PreloadedLocalizationsDelegate(l10n),
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en')],
+        home: const LoginScreen(),
+      ),
     );
+    await tester.pumpAndSettle();
   }
 
-  group('LoginScreen Widget Tests', () {
-    testWidgets('should display email and password fields', (tester) async {
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
+  Finder loginButton() => find.widgetWithText(ElevatedButton, l10n.login);
 
-      // Look for text fields
-      expect(find.byType(TextField), findsWidgets);
+  Future<void> fillForm(WidgetTester tester,
+      {String email = 'user@example.com', String password = 'password123'}) async {
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(0), email);
+    await tester.enterText(fields.at(1), password);
+    await tester.pump();
+  }
+
+  group('LoginScreen', () {
+    testWidgets('shows an email field and a password field', (tester) async {
+      await pumpLogin(tester);
+
+      expect(find.byType(TextFormField), findsNWidgets(2));
     });
 
-    testWidgets('should display login button', (tester) async {
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
+    testWidgets('hides the password while typing', (tester) async {
+      await pumpLogin(tester);
 
-      // Look for a button with login-related text
-      expect(
-        find.byWidgetPredicate(
-          (widget) => widget is ElevatedButton || widget is TextButton,
-        ),
-        findsWidgets,
-      );
-    });
-
-    testWidgets('should validate empty email field', (tester) async {
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
-
-      // Find email field and leave it empty
-      final emailField = find.byType(TextField).first;
-      await tester.tap(emailField);
-      await tester.pump();
-      
-      // Find and tap submit/login button
-      final buttons = find.byType(ElevatedButton);
-      if (buttons.evaluate().isNotEmpty) {
-        await tester.tap(buttons.first);
-        await tester.pumpAndSettle();
-      }
-    });
-
-    testWidgets('should accept valid email input', (tester) async {
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
-
-      final textFields = find.byType(TextField);
-      if (textFields.evaluate().isNotEmpty) {
-        await tester.enterText(textFields.first, 'test@example.com');
-        await tester.pump();
-        
-        // Verify text was entered
-        expect(find.text('test@example.com'), findsOneWidget);
-      }
-    });
-
-    testWidgets('should obscure password field', (tester) async {
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
-
-      // Look for obscured text field (password field)
-      final passwordField = find.byWidgetPredicate(
+      final obscured = find.byWidgetPredicate(
         (widget) => widget is TextField && widget.obscureText,
       );
-      
-      // Password field should be obscured
-      expect(passwordField, findsWidgets);
+      expect(obscured, findsOneWidget);
     });
 
-    testWidgets('should show loading indicator during login', (tester) async {
-      when(() => mockDataSource.login(any()))
-          .thenAnswer((_) async {
-            await Future.delayed(const Duration(seconds: 2));
-            return null; // Returns UserProfile? 
-          });
+    testWidgets('shows a login button', (tester) async {
+      await pumpLogin(tester);
 
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
-
-      // Enter credentials
-      final textFields = find.byType(TextField);
-      if (textFields.evaluate().length >= 2) {
-        await tester.enterText(textFields.at(0), 'test@example.com');
-        await tester.enterText(textFields.at(1), 'password123');
-        await tester.pump();
-      }
-
-      // Tap login button
-      final loginButton = find.byType(ElevatedButton);
-      if (loginButton.evaluate().isNotEmpty) {
-        await tester.tap(loginButton.first);
-        await tester.pump();
-        
-        // Should show loading indicator
-        // (actual behavior depends on implementation)
-      }
+      expect(loginButton(), findsOneWidget);
     });
-  });
 
-  group('LoginScreen Error Handling', () {
-    testWidgets('should display error message on login failure', (tester) async {
-      when(() => mockDataSource.login(any()))
-          .thenThrow(Exception('Invalid credentials'));
+    testWidgets('asks for the email and password when both are empty',
+        (tester) async {
+      await pumpLogin(tester);
 
-      await tester.pumpWidget(createTestWidget());
+      await tester.tap(loginButton());
       await tester.pumpAndSettle();
 
-      // Enter credentials and submit
-      final textFields = find.byType(TextField);
-      if (textFields.evaluate().length >= 2) {
-        await tester.enterText(textFields.at(0), 'test@example.com');
-        await tester.enterText(textFields.at(1), 'wrongpassword');
-        await tester.pump();
+      expect(find.text(l10n.emailRequired), findsOneWidget);
+      expect(find.text(l10n.passwordRequired), findsOneWidget);
+      verifyNever(() => dataSource.login(any()));
+    });
 
-        final loginButton = find.byType(ElevatedButton);
-        if (loginButton.evaluate().isNotEmpty) {
-          await tester.tap(loginButton.first);
-          await tester.pumpAndSettle();
-        }
-      }
+    testWidgets('rejects an email address without an @', (tester) async {
+      await pumpLogin(tester);
+
+      await fillForm(tester, email: 'not-an-email');
+      await tester.tap(loginButton());
+      await tester.pumpAndSettle();
+
+      expect(find.text(l10n.invalidEmail), findsOneWidget);
+      verifyNever(() => dataSource.login(any()));
+    });
+
+    testWidgets('shows an error when the credentials are wrong',
+        (tester) async {
+      when(() => dataSource.login(any())).thenAnswer((_) async => null);
+      await pumpLogin(tester);
+
+      await fillForm(tester);
+      await tester.tap(loginButton());
+      await tester.pumpAndSettle();
+
+      verify(() => dataSource.login(any())).called(1);
+      expect(find.text(l10n.invalidCredentials), findsOneWidget);
+    });
+
+    testWidgets('reports an unexpected failure in a snack bar', (tester) async {
+      when(() => dataSource.login(any())).thenThrow(Exception('network down'));
+      await pumpLogin(tester);
+
+      await fillForm(tester);
+      await tester.tap(loginButton());
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Login failed'), findsOneWidget);
     });
   });
 }
