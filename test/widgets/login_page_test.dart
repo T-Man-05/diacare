@@ -6,14 +6,15 @@
 /// ============================================================================
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:get_it/get_it.dart';
 
-// Import your actual files
 import 'package:diacare/pages/login.dart';
 import 'package:diacare/domain/app_data_source.dart';
 import 'package:diacare/domain/inputs/inputs.dart';
+import 'package:diacare/l10n/app_localizations.dart';
 
 // Mock classes
 class MockAppDataSource extends Mock implements AppDataSource {}
@@ -49,6 +50,13 @@ void main() {
 
   Widget createTestWidget({Widget? child}) {
     return MaterialApp(
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [Locale('en'), Locale('fr'), Locale('ar')],
       home: child ?? const LoginScreen(),
     );
   }
