@@ -69,13 +69,10 @@ void main() {
       const key = 'valid_ttl_key';
       final value = {'data': 'valid'};
       
-      await cacheService.put(
-        key, 
-        value, 
-        ttl: const Duration(minutes: 5),
-      );
+      await cacheService.put(key, value);
 
-      final retrieved = await cacheService.get(key);
+      final retrieved =
+          await cacheService.get(key, ttl: const Duration(minutes: 5));
       expect(retrieved, isNotNull);
       expect(retrieved!['data'], equals('valid'));
     });
