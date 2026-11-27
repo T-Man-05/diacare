@@ -112,58 +112,6 @@ class _RemindersPageState extends State<RemindersPage> {
     return scheduledTime;
   }
 
-  String _getTimeRemaining(String scheduledTime, bool isDone) {
-    if (isDone) return 'Done';
-    if (scheduledTime.isEmpty) return '';
-
-    try {
-      final parts = scheduledTime.split(':');
-      if (parts.length < 2) return '';
-
-      final now = DateTime.now();
-      final scheduledHour = int.parse(parts[0]);
-      final scheduledMinute = int.parse(parts[1]);
-
-      final scheduled = DateTime(
-          now.year, now.month, now.day, scheduledHour, scheduledMinute);
-      final diff = scheduled.difference(now);
-
-      if (diff.isNegative) {
-        final absDiff = diff.abs();
-        if (absDiff.inHours > 0) {
-          return '${absDiff.inHours}h ${absDiff.inMinutes % 60}m late';
-        }
-        return '${absDiff.inMinutes}m late';
-      } else {
-        if (diff.inHours > 0) {
-          return 'in ${diff.inHours}h ${diff.inMinutes % 60}m';
-        }
-        return 'in ${diff.inMinutes}m';
-      }
-    } catch (e) {
-      return '';
-    }
-  }
-
-  bool _isReminderLate(String scheduledTime, bool isDone) {
-    if (isDone || scheduledTime.isEmpty) return false;
-
-    try {
-      final parts = scheduledTime.split(':');
-      if (parts.length < 2) return false;
-
-      final now = DateTime.now();
-      final scheduledHour = int.parse(parts[0]);
-      final scheduledMinute = int.parse(parts[1]);
-
-      final scheduled = DateTime(
-          now.year, now.month, now.day, scheduledHour, scheduledMinute);
-      return now.isAfter(scheduled);
-    } catch (e) {
-      return false;
-    }
-  }
-
   IconData _getIcon(bool isDone, bool isLate) {
     if (isDone) return Icons.check_circle;
     if (isLate) return Icons.warning_amber_rounded;

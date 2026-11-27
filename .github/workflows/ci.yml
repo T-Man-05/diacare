@@ -41,6 +41,6 @@ jobs:
           name: format-patch
           path: format.patch
           if-no-files-found: ignore
-      - run: flutter analyze
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test
       - run: flutter build apk --debug

@@ -131,7 +131,7 @@ class DjangoDataSource implements AppDataSource {
                 fieldErrors![k] = [value.toString()];
               }
             });
-            if (fieldErrors!.isEmpty) fieldErrors = null;
+            if (fieldErrors.isEmpty) fieldErrors = null;
           }
 
           return DataSourceException(

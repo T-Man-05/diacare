@@ -73,7 +73,6 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
   bool _isInitializing = true;
 
   /// User's health data context for AI
-  Map<String, dynamic> _userContext = {};
 
   /// User's profile data for display
   UserProfile? _userProfile;
@@ -114,75 +113,17 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
   // DATA LOADING METHODS
   // ---------------------------------------------------------------------------
 
-  /// Loads the user's health data to provide context to the AI
-  /// This includes profile, glucose readings, health cards, etc.
+  /// Loads the signed-in user's profile so the header can greet them.
   Future<void> _loadUserContext() async {
     try {
-      final dataSource = getIt<AppDataSource>();
-
-      // Get user profile
-      final profile = await dataSource.getCurrentUser();
-      _userProfile = profile;
-
-      // Get diabetic profile
-      final diabeticProfile = await dataSource.getDiabeticProfile();
-
-      // Get latest glucose reading
-      final latestGlucose = await dataSource.getLatestGlucoseReading();
-
-      // Get recent glucose readings (last 7)
-      final recentReadings = await dataSource.getGlucoseReadings(limit: 7);
-
-      // Get today's health cards
-      final healthCards = await dataSource.getHealthCards();
-
-      // Calculate age from date of birth using typed model
-      final age = profile?.age?.toString() ?? 'Not specified';
-
-      // Build comprehensive user context using typed domain models
-      setState(() {
-        _userContext = {
-          // Profile data (using typed UserProfile properties)
-          'full_name': profile?.fullName ?? '',
-          'username': profile?.username ?? '',
-          'email': profile?.email ?? '',
-          'age': age,
-          'gender': profile?.gender ?? 'Not specified',
-          'height': profile?.height?.toString() ?? 'Not specified',
-          'weight': profile?.weight?.toString() ?? 'Not specified',
-          'profile_image_url': profile?.profileImageUrl,
-
-          // Diabetic profile (using typed DiabeticProfile properties)
-          'diabetic_type': diabeticProfile?.diabeticType ?? 'Type 2',
-          'treatment_type': diabeticProfile?.treatmentType ?? 'Not specified',
-          'min_glucose': diabeticProfile?.minGlucose ?? 70,
-          'max_glucose': diabeticProfile?.maxGlucose ?? 180,
-
-          // Latest glucose (using typed LatestGlucose properties)
-          'latest_glucose': latestGlucose?.value ?? 'No reading',
-          'glucose_unit': latestGlucose?.unit ?? 'mg/dL',
-          'latest_reading_type': (latestGlucose?.readingType)?.name ?? '',
-
-          // Health cards (List<HealthCard>)
-          'health_cards': healthCards,
-
-          // Recent readings (List<GlucoseReading>)
-          'recent_glucose_readings': recentReadings,
-        };
-        _isInitializing = false;
-      });
-    } catch (e) {
-      // Handle error gracefully
-      setState(() {
-        _isInitializing = false;
-        _userContext = {
-          'full_name': 'User',
-          'diabetic_type': 'Type 2',
-          'min_glucose': 70,
-          'max_glucose': 180,
-        };
-      });
+      _userProfile = await getIt<AppDataSource>().getCurrentUser();
+    } catch (_) {
+      // The chat still works without a profile, so fall through.
     }
+    if (!mounted) return;
+    setState(() {
+      _isInitializing = false;
+    });
   }
 
   // ---------------------------------------------------------------------------

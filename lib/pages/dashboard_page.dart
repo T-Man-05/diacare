@@ -442,20 +442,6 @@ class _DashboardPageState extends State<DashboardPage> {
     }
   }
 
-  /// Helper method to get localized reminder text
-  String _getLocalizedReminder(String reminder, AppLocalizations l10n) {
-    switch (reminder.toLowerCase()) {
-      case 'drink water':
-        return l10n.drinkWater;
-      case 'take your pill':
-        return l10n.takePill;
-      case 'check your glucose level':
-        return l10n.checkGlucose;
-      default:
-        return reminder;
-    }
-  }
-
   /// Helper method to get localized health card title
   String _getLocalizedHealthCardTitle(String title, AppLocalizations l10n) {
     switch (title.toLowerCase()) {
