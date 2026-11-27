@@ -228,15 +228,9 @@ class CacheService {
     return data as List<dynamic>?;
   }
 
-  /// Clear user-specific cache on logout
-  Future<void> clearUserCache() async {
-    await remove(dashboardKey);
-    await remove(settingsKey);
-    await remove(profileKey);
-    await remove(diabeticProfileKey);
-    await remove(remindersKey);
-    await remove(healthCardsKey);
-    await remove(glucoseReadingsKey);
-    await remove(insightsKey);
-  }
+  /// Clear every cached API response on logout.
+  ///
+  /// Everything stored here belongs to the signed-in user, so nothing is kept
+  /// even if a new cache key is added later.
+  Future<void> clearUserCache() => clearAll();
 }
