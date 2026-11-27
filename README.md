@@ -66,7 +66,7 @@ python manage.py runserver
 
 ### App
 
-Prerequisites: the Flutter stable SDK.
+Prerequisites: Flutter 3.38 (the version CI uses; the Android build is on Gradle 8.12, which newer Flutter releases no longer support) and JDK 17.
 
 ```bash
 flutter pub get

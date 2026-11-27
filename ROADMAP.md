@@ -8,3 +8,4 @@
 - Add offline caching of glucose readings with background sync.
 
 - Migrate the UI off `package:flutter/material.dart` and `withOpacity`, which the newest Flutter SDKs report as deprecated (about 120 analyzer infos).
+- Upgrade the Android build (Gradle 9, Android Gradle Plugin, Kotlin) so the app builds on the newest Flutter releases.
