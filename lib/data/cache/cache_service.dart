@@ -66,6 +66,10 @@ class CacheService {
   }
 
   /// Get SharedPreferences instance
+  /// Drops the cached [SharedPreferences] handle so tests can start from a clean store.
+  @visibleForTesting
+  void resetForTesting() => _prefs = null;
+
   SharedPreferences get prefs {
     if (_prefs == null) {
       throw Exception('CacheService not initialized. Call init() first.');
@@ -73,8 +77,10 @@ class CacheService {
     return _prefs!;
   }
 
-  /// Store data in cache with timestamp
-  Future<bool> put(String key, dynamic data, {Duration? ttl}) async {
+  /// Store data in the cache with the current timestamp.
+  ///
+  /// Expiry is decided when reading: pass `ttl` to [get] or [getRaw].
+  Future<bool> put(String key, dynamic data) async {
     try {
       await init();
       final jsonData = jsonEncode(data);

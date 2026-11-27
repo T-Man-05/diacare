@@ -16,7 +16,7 @@ void main() {
   setUp(() async {
     // Setup SharedPreferences for testing
     SharedPreferences.setMockInitialValues({});
-    cacheService = CacheService();
+    cacheService = CacheService()..resetForTesting();
     await cacheService.init();
   });
 
@@ -55,17 +55,13 @@ void main() {
       const key = 'ttl_test_key';
       final value = {'data': 'test'};
       
-      // Store with very short TTL
-      await cacheService.put(
-        key, 
-        value, 
-        ttl: const Duration(milliseconds: 1),
-      );
+      await cacheService.put(key, value);
 
-      // Wait for expiration
-      await Future.delayed(const Duration(milliseconds: 10));
+      // Wait until the entry is older than the TTL used for reading
+      await Future.delayed(const Duration(milliseconds: 20));
 
-      final retrieved = await cacheService.get(key);
+      final retrieved =
+          await cacheService.get(key, ttl: const Duration(milliseconds: 1));
       expect(retrieved, isNull);
     });
 
