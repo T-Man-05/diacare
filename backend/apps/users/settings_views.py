@@ -4,33 +4,30 @@ Settings API Views
 Handles HTTP requests for settings operations following BFF pattern.
 """
 
+from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
-from rest_framework import status
 
 from services.settings_service import SettingsService
 from utils.api_responses import error_response
 
 
-@api_view(['GET'])
+@api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def settings_read(request):
     """
     GET /api/v1/settings/
-    
+
     Read all settings for the authenticated user.
     Returns profile, diabetic_profile, and preferences in one call (BFF pattern).
     """
     try:
         service = SettingsService()
         data = service.get_settings_data(request.user)
-        
-        return Response({
-            'success': True,
-            'data': data
-        })
-        
+
+        return Response({"success": True, "data": data})
+
     except Exception as e:
         return error_response(
             code="service_unavailable",
@@ -40,15 +37,15 @@ def settings_read(request):
         )
 
 
-@api_view(['PATCH'])
+@api_view(["PATCH"])
 @permission_classes([IsAuthenticated])
 def settings_write(request):
     """
     PATCH /api/v1/settings/
-    
+
     Update settings for the authenticated user.
     Accepts multiple fields and updates them atomically.
-    
+
     Body can contain:
     - theme: 'light' | 'dark' | 'system'
     - locale: 'en' | 'fr' | 'ar'
@@ -60,40 +57,36 @@ def settings_write(request):
     """
     try:
         service = SettingsService()
-        
+
         # Update preferences
-        if 'theme' in request.data:
-            service.update_theme(request.user, request.data['theme'])
-        
-        if 'locale' in request.data:
-            service.update_locale(request.user, request.data['locale'])
-        
-        if 'units' in request.data:
-            service.update_units(request.user, request.data['units'])
-        
-        if 'notifications_enabled' in request.data:
-            service.update_notifications(request.user, request.data['notifications_enabled'])
-        
-        if 'biometric_enabled' in request.data:
-            service.update_biometric(request.user, request.data['biometric_enabled'])
-        
+        if "theme" in request.data:
+            service.update_theme(request.user, request.data["theme"])
+
+        if "locale" in request.data:
+            service.update_locale(request.user, request.data["locale"])
+
+        if "units" in request.data:
+            service.update_units(request.user, request.data["units"])
+
+        if "notifications_enabled" in request.data:
+            service.update_notifications(request.user, request.data["notifications_enabled"])
+
+        if "biometric_enabled" in request.data:
+            service.update_biometric(request.user, request.data["biometric_enabled"])
+
         # Update profile
-        if 'profile' in request.data:
-            service.update_profile(request.user, **request.data['profile'])
-        
+        if "profile" in request.data:
+            service.update_profile(request.user, **request.data["profile"])
+
         # Update diabetic profile
-        if 'diabetic_profile' in request.data:
-            service.update_diabetic_profile(request.user, **request.data['diabetic_profile'])
-        
+        if "diabetic_profile" in request.data:
+            service.update_diabetic_profile(request.user, **request.data["diabetic_profile"])
+
         # Return updated settings
         data = service.get_settings_data(request.user)
-        
-        return Response({
-            'success': True,
-            'data': data,
-            'message': 'Settings updated successfully'
-        })
-        
+
+        return Response({"success": True, "data": data, "message": "Settings updated successfully"})
+
     except ValueError as e:
         return error_response(
             code="validation_error",
@@ -104,7 +97,7 @@ def settings_write(request):
             status_code=status.HTTP_400_BAD_REQUEST,
             exc=e,
         )
-        
+
     except Exception as e:
         return error_response(
             code="service_unavailable",

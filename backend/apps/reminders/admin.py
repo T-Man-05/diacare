@@ -1,6 +1,7 @@
 """Admin configuration for Reminders app"""
 
 from django.contrib import admin
+
 from .models import Reminder
 
 

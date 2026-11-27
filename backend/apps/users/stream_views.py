@@ -53,7 +53,12 @@ async def _fetch_profile(user_id: int) -> dict[str, Any]:
             },
         }
     except Exception as e:
-        return {"type": "profile", "error": "Service unavailable", "data": {}, "dev_message": f"{e}"}
+        return {
+            "type": "profile",
+            "error": "Service unavailable",
+            "data": {},
+            "dev_message": f"{e}",
+        }
 
 
 async def _fetch_diabetic_profile(user_id: int) -> dict[str, Any]:
@@ -95,7 +100,12 @@ async def _fetch_preferences(user_id: int) -> dict[str, Any]:
             },
         }
     except Exception as e:
-        return {"type": "preferences", "error": "Service unavailable", "data": {}, "dev_message": f"{e}"}
+        return {
+            "type": "preferences",
+            "error": "Service unavailable",
+            "data": {},
+            "dev_message": f"{e}",
+        }
 
 
 async def settings_stream_generator(user_id: int) -> AsyncIterator[bytes]:

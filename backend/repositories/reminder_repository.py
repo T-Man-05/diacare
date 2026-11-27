@@ -1,24 +1,26 @@
 """Reminder Repository - Data Access Layer"""
 
-from typing import List, Optional
-from datetime import datetime, time
+from datetime import time
+from typing import Optional
+
 from django.db.models import QuerySet
 from django.utils import timezone
+
 from apps.reminders.models import Reminder
 
 
 class ReminderRepository:
     """Handles all database operations for Reminders"""
-    
+
     @staticmethod
     def get_user_reminders(user_id: int, only_enabled: bool = False) -> QuerySet:
         """
         Get all reminders for a user
-        
+
         Args:
             user_id: User ID
             only_enabled: If True, return only enabled reminders
-        
+
         Returns:
             QuerySet of Reminder objects
         """
@@ -26,14 +28,11 @@ class ReminderRepository:
         if only_enabled:
             queryset = queryset.filter(is_enabled=True)
         return queryset.order_by("scheduled_time")
-    
+
     @staticmethod
     def get_today_reminders(user_id: int) -> QuerySet:
         """Get all enabled reminders for today (for dashboard display)"""
-        return Reminder.objects.filter(
-            user_id=user_id,
-            is_enabled=True
-        ).order_by("scheduled_time")
+        return Reminder.objects.filter(user_id=user_id, is_enabled=True).order_by("scheduled_time")
 
     @staticmethod
     def get_upcoming_reminders(user_id: int, limit: int = 10) -> QuerySet:
@@ -61,17 +60,12 @@ class ReminderRepository:
             The next Reminder (closest future scheduled_time), or None if none.
         """
         now = timezone.now().time()
-        base_qs = (
-            Reminder.objects.filter(user_id=user_id, is_enabled=True)
-            .exclude(status__in=["completed", "done"])
+        base_qs = Reminder.objects.filter(user_id=user_id, is_enabled=True).exclude(
+            status__in=["completed", "done"]
         )
 
         # 1) Prefer the closest reminder still ahead of us today.
-        upcoming = (
-            base_qs.filter(scheduled_time__gte=now)
-            .order_by("scheduled_time")
-            .first()
-        )
+        upcoming = base_qs.filter(scheduled_time__gte=now).order_by("scheduled_time").first()
         if upcoming:
             return upcoming
 
@@ -88,15 +82,21 @@ class ReminderRepository:
             .filter(scheduled_time__lt=now)
             .count()
         )
-    
+
     @staticmethod
-    def create_reminder(user_id: int, title: str = None, scheduled_time: time = None,
-                       reminder_type: str = "medication", description: str = "",
-                       is_recurring: bool = False, recurrence_pattern: str = None,
-                       **kwargs) -> Reminder:
+    def create_reminder(
+        user_id: int,
+        title: str = None,
+        scheduled_time: time = None,
+        reminder_type: str = "medication",
+        description: str = "",
+        is_recurring: bool = False,
+        recurrence_pattern: str = None,
+        **kwargs,
+    ) -> Reminder:
         """
         Create a new reminder
-        
+
         Args:
             user_id: User ID
             title: Reminder title
@@ -105,7 +105,7 @@ class ReminderRepository:
             description: Optional description
             is_recurring: Whether reminder repeats
             recurrence_pattern: Pattern (daily, weekly, etc.)
-        
+
         Returns:
             Created Reminder object
         """
@@ -118,10 +118,10 @@ class ReminderRepository:
             is_recurring=is_recurring,
             recurrence_pattern=recurrence_pattern,
             is_enabled=True,
-            status="pending"
+            status="pending",
         )
         return reminder
-    
+
     @staticmethod
     def get_reminder_by_id(reminder_id: str) -> Optional[Reminder]:
         """Get a specific reminder by ID"""
@@ -129,7 +129,7 @@ class ReminderRepository:
             return Reminder.objects.get(id=reminder_id)
         except Reminder.DoesNotExist:
             return None
-    
+
     @staticmethod
     def update_reminder(reminder_id: str, **kwargs) -> Optional[Reminder]:
         """Update a reminder"""
@@ -139,7 +139,7 @@ class ReminderRepository:
                 setattr(reminder, key, value)
             reminder.save()
         return reminder
-    
+
     @staticmethod
     def mark_as_completed(reminder_id: str) -> Optional[Reminder]:
         """Mark a reminder as completed"""
@@ -149,7 +149,7 @@ class ReminderRepository:
             reminder.completed_at = timezone.now()
             reminder.save()
         return reminder
-    
+
     @staticmethod
     def toggle_reminder(reminder_id: str) -> Optional[Reminder]:
         """Toggle reminder enabled/disabled"""
@@ -158,7 +158,7 @@ class ReminderRepository:
             reminder.is_enabled = not reminder.is_enabled
             reminder.save()
         return reminder
-    
+
     @staticmethod
     def delete_reminder(reminder_id: str) -> bool:
         """Delete a reminder"""

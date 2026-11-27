@@ -96,7 +96,12 @@ async def _fetch_next_reminder(user_id: int) -> dict[str, Any]:
             },
         }
     except Exception as e:
-        return {"type": "next_reminder", "error": "Service unavailable", "data": None, "dev_message": f"{e}"}
+        return {
+            "type": "next_reminder",
+            "error": "Service unavailable",
+            "data": None,
+            "dev_message": f"{e}",
+        }
 
 
 async def _fetch_health_cards(user_id: int) -> dict[str, Any]:
@@ -113,7 +118,9 @@ async def _fetch_health_cards(user_id: int) -> dict[str, Any]:
         # Ensure common cards exist.
         for card_type in ["water", "pills", "activity", "weight"]:
             if card_type not in result:
-                card = await sync_to_async(HealthCardRepository.get_or_create_card)(user_id, card_type)
+                card = await sync_to_async(HealthCardRepository.get_or_create_card)(
+                    user_id, card_type
+                )
                 result[card_type] = {
                     "value": float(card.value),
                     "unit": card.unit,
@@ -122,16 +129,27 @@ async def _fetch_health_cards(user_id: int) -> dict[str, Any]:
 
         return {"type": "health_cards", "data": result}
     except Exception as e:
-        return {"type": "health_cards", "error": "Service unavailable", "data": {}, "dev_message": f"{e}"}
+        return {
+            "type": "health_cards",
+            "error": "Service unavailable",
+            "data": {},
+            "dev_message": f"{e}",
+        }
 
 
-async def _fetch_glucose_latest(user_id: int, profile_task: "asyncio.Task[dict[str, Any]]") -> dict[str, Any]:
+async def _fetch_glucose_latest(
+    user_id: int, profile_task: "asyncio.Task[dict[str, Any]]"
+) -> dict[str, Any]:
     try:
         profile_chunk = await profile_task
         min_g = (profile_chunk.get("data") or {}).get("diabetic_profile", {}).get("min_glucose", 70)
-        max_g = (profile_chunk.get("data") or {}).get("diabetic_profile", {}).get("max_glucose", 180)
+        max_g = (
+            (profile_chunk.get("data") or {}).get("diabetic_profile", {}).get("max_glucose", 180)
+        )
 
-        latest_reading = await sync_to_async(lambda: GlucoseRepository.get_today_readings(user_id).first())()
+        latest_reading = await sync_to_async(
+            lambda: GlucoseRepository.get_today_readings(user_id).first()
+        )()
         if not latest_reading:
             return {"type": "glucose_latest", "data": None}
 
@@ -154,7 +172,12 @@ async def _fetch_glucose_latest(user_id: int, profile_task: "asyncio.Task[dict[s
             },
         }
     except Exception as e:
-        return {"type": "glucose_latest", "error": "Service unavailable", "data": None, "dev_message": f"{e}"}
+        return {
+            "type": "glucose_latest",
+            "error": "Service unavailable",
+            "data": None,
+            "dev_message": f"{e}",
+        }
 
 
 async def _fetch_glucose_trend(user_id: int) -> dict[str, Any]:
@@ -171,7 +194,12 @@ async def _fetch_glucose_trend(user_id: int) -> dict[str, Any]:
         ]
         return {"type": "glucose_trend", "data": trend_data}
     except Exception as e:
-        return {"type": "glucose_trend", "error": "Service unavailable", "data": [], "dev_message": f"{e}"}
+        return {
+            "type": "glucose_trend",
+            "error": "Service unavailable",
+            "data": [],
+            "dev_message": f"{e}",
+        }
 
 
 async def _fetch_glucose_stats_and_range(
@@ -181,10 +209,14 @@ async def _fetch_glucose_stats_and_range(
     try:
         profile_chunk = await profile_task
         min_g = (profile_chunk.get("data") or {}).get("diabetic_profile", {}).get("min_glucose", 70)
-        max_g = (profile_chunk.get("data") or {}).get("diabetic_profile", {}).get("max_glucose", 180)
+        max_g = (
+            (profile_chunk.get("data") or {}).get("diabetic_profile", {}).get("max_glucose", 180)
+        )
 
         stats = await sync_to_async(GlucoseRepository.get_statistics)(user_id, days=7)
-        range_analysis = await sync_to_async(GlucoseRepository.get_range_analysis)(user_id, min_g, max_g, days=7)
+        range_analysis = await sync_to_async(GlucoseRepository.get_range_analysis)(
+            user_id, min_g, max_g, days=7
+        )
 
         glucose_stats = {
             "average": round(float(stats["average"]), 1) if stats.get("average") else 0.0,

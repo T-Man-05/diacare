@@ -1,6 +1,7 @@
 """Admin configuration for Health app"""
 
 from django.contrib import admin
+
 from .models import GlucoseReading, HealthCard
 
 

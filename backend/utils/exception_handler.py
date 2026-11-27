@@ -27,12 +27,12 @@ import socket
 from typing import Any, Dict, Optional
 
 from django.conf import settings
-from django.core.exceptions import ObjectDoesNotExist, ValidationError as DjangoValidationError
+from django.core.exceptions import ObjectDoesNotExist
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import IntegrityError
 from django.http import Http404
 from rest_framework import status
 from rest_framework.exceptions import (
-    APIException as DRFAPIException,
     AuthenticationFailed,
     NotAuthenticated,
     PermissionDenied,
@@ -57,8 +57,7 @@ def custom_exception_handler(exc: Exception, context: Dict[str, Any]) -> Respons
             http_status=status.HTTP_404_NOT_FOUND,
             code="not_found",
             ui_message=(
-                "We couldn't find the information you were looking for. "
-                "It may have been deleted."
+                "We couldn't find the information you were looking for. It may have been deleted."
             ),
             dev_message=_dev_message(exc),
         )
@@ -103,8 +102,7 @@ def custom_exception_handler(exc: Exception, context: Dict[str, Any]) -> Respons
         http_status=status.HTTP_500_INTERNAL_SERVER_ERROR,
         code="server_error",
         ui_message=(
-            "We're having trouble connecting to the server right now. "
-            "We are working on fixing it."
+            "We're having trouble connecting to the server right now. We are working on fixing it."
         ),
         dev_message=_dev_message(exc),
     )
@@ -147,15 +145,16 @@ def _format_drf_exception(exc: Exception, response: Response) -> Response:
     elif http_status == status.HTTP_404_NOT_FOUND:
         code = "not_found"
         ui_message = (
-            "We couldn't find the information you were looking for. "
-            "It may have been deleted."
+            "We couldn't find the information you were looking for. It may have been deleted."
         )
 
-    elif http_status in (status.HTTP_500_INTERNAL_SERVER_ERROR, status.HTTP_503_SERVICE_UNAVAILABLE):
+    elif http_status in (
+        status.HTTP_500_INTERNAL_SERVER_ERROR,
+        status.HTTP_503_SERVICE_UNAVAILABLE,
+    ):
         code = "service_unavailable"
         ui_message = (
-            "We're having trouble connecting to the server right now. "
-            "We are working on fixing it."
+            "We're having trouble connecting to the server right now. We are working on fixing it."
         )
 
     # If the response includes a `detail` string, treat it as developer-only.
@@ -190,7 +189,9 @@ def _handle_integrity_error(exc: IntegrityError) -> Response:
         code = "conflict_duplicate"
         # Try to detect the affected field.
         if "email" in lower:
-            ui_message = "This email address is already registered. Please log in or use a different email."
+            ui_message = (
+                "This email address is already registered. Please log in or use a different email."
+            )
             field_errors = {"email": ["This email address is already registered."]}
         elif "username" in lower:
             ui_message = "This username is already taken. Please choose a different one."
