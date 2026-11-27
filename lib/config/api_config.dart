@@ -6,35 +6,28 @@
 /// Update baseUrl based on your development environment
 /// ============================================================================
 
-import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb;
 
 class ApiConfig {
-  /// Base URL for Django REST API
+  /// Value passed at build time: `--dart-define=API_BASE_URL=https://api.example.com/api/v1`.
+  static const String _configuredBaseUrl = String.fromEnvironment('API_BASE_URL');
+
+  /// Base URL for the Django REST API.
   ///
-  /// For Web: Use localhost
-  /// For Android Emulator: Use 10.0.2.2 (maps to host machine)
-  /// For Physical Device: Use your computer's WiFi IP
-  /// Make sure both devices are on the same WiFi network
+  /// Set `API_BASE_URL` with `--dart-define`. Without it the app targets a backend
+  /// on the development machine: `localhost` for web, desktop and iOS simulators,
+  /// and `10.0.2.2` (the host alias) for the Android emulator.
   static String get baseUrl {
-    // Prefer .env override so the app works across emulator/device without
-    // editing code.
-    final envUrl = dotenv.env['API_BASE_URL'];
-    if (envUrl != null && envUrl.trim().isNotEmpty) {
-      // Ensure no trailing slash because endpoints already start with '/'.
-      return envUrl.trim().replaceAll(RegExp(r'/*$'), '');
+    final configured = _configuredBaseUrl.trim();
+    if (configured.isNotEmpty) {
+      // Endpoints already start with '/', so drop any trailing slash.
+      return configured.replaceAll(RegExp(r'/*$'), '');
     }
-
-    if (kIsWeb) {
-      return 'http://localhost:8000/api/v1';
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      return 'http://10.0.2.2:8000/api/v1';
     }
-
-    // Default to Android emulator host mapping.
-    return 'http://10.80.17.231:8000/api/v1';
+    return 'http://localhost:8000/api/v1';
   }
-
-  // Alternative URLs for different platforms:
-  // static const String _emulatorUrl = 'http://10.0.2.2:8000/api/v1'; // Android Emulator
 
   /// API endpoints
   static const String authToken = '/auth/token/';
