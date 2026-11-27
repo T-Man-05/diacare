@@ -36,3 +36,15 @@ __pycache__/
 # Android / Gradle / Kotlin logs
 android/.kotlin/errors/
 *.log
+
+# Local databases and IDE files
+*.sqlite3
+*.db
+.idea/
+*.iml
+.env
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
