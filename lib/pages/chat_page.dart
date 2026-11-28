@@ -235,19 +235,14 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
             end: Alignment.bottomCenter,
             colors: isDark
                 ? [
-                    // Dark theme gradient
-                    const Color(0xFF1B3D2F),
-                    const Color(0xFF0D1F17),
+                    const Color(0xFF123533),
                     AppColors.darkBackground,
                   ]
                 : [
-                    // Light theme gradient (matching the provided design)
-                    const Color(0xFFE8F5E9), // Light green
-                    const Color(0xFFC8E6C9), // Lighter green
-                    const Color(0xFFA5D6A7), // Medium green
-                    const Color(0xFF81C784), // Green
+                    const Color(0xFFD9ECE9),
+                    AppColors.background,
                   ],
-            stops: isDark ? [0.0, 0.3, 1.0] : [0.0, 0.3, 0.7, 1.0],
+            stops: const [0.0, 0.75],
           ),
         ),
         child: SafeArea(

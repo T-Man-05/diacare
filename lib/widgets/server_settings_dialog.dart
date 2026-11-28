@@ -35,19 +35,19 @@ Future<void> showServerSettingsDialog(BuildContext context) async {
               '${l10n.serverCurrent}: ${ApiConfig.baseUrl}',
               style: Theme.of(context).textTheme.bodySmall,
             ),
+            TextButton(
+              onPressed: () async {
+                await ApiConfig.setServer('');
+                if (dialogContext.mounted) Navigator.of(dialogContext).pop();
+              },
+              child: Text(l10n.serverUseDefault),
+            ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
             child: Text(l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () async {
-              await ApiConfig.setServer('');
-              if (dialogContext.mounted) Navigator.of(dialogContext).pop();
-            },
-            child: Text(l10n.serverUseDefault),
           ),
           FilledButton(
             onPressed: () async {

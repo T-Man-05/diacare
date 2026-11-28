@@ -16,10 +16,14 @@
   <img src="docs/images/insights.png" width="19%" alt="Insights charts">
   <img src="docs/images/profile.png" width="19%" alt="Profile and settings menu">
 </p>
+<p align="center">
+  <img src="docs/images/chat.png" width="19%" alt="AI assistant">
+  <img src="docs/images/home-dark.png" width="19%" alt="Dashboard in dark mode">
+</p>
 
 Captured from the Flutter web build running against a local backend, signed in as a demo account with a few sample readings and reminders. The Android build is the primary target, so spacing and system UI differ slightly on a phone.
 
-**Live demo:** not deployed yet. See [Deployment](#deployment).
+**Download:** the Android APK is on the [Releases](https://github.com/T-Man-05/diacare/releases/latest) page. There is no hosted demo: the app needs a DiaCare server, and you set its address on the login screen (see [Getting started](#getting-started)).
 
 ## About
 
@@ -83,7 +87,7 @@ flutter pub get
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
 ```
 
-`API_BASE_URL` defaults to `http://10.0.2.2:8000/api/v1` on the Android emulator and `http://localhost:8000/api/v1` elsewhere. Use your computer's LAN address for a physical device.
+A released APK does not need a rebuild to use your server: tap **Server address** on the login screen and enter it (for example `http://192.168.1.20:8000`). `API_BASE_URL` defaults to `http://10.0.2.2:8000/api/v1` on the Android emulator and `http://localhost:8000/api/v1` elsewhere. Use your computer's LAN address for a physical device.
 
 ### Docker
 
@@ -105,7 +109,7 @@ Interactive documentation: `/api/docs/` (OpenAPI schema at `/api/schema/`).
 
 ```bash
 cd backend && ruff check . && ruff format --check . && pytest      # 41 tests
-flutter analyze && flutter test                                      # 29 tests (cubit, cache, login page, translation keys)
+flutter analyze && flutter test                                      # 33 tests (cubit, cache, login page, translation keys)
 ```
 
 Both suites were run locally and run in CI on every push.
