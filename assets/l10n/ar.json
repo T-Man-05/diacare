@@ -2,7 +2,6 @@
   "app_name": "DiaCare",
   "welcome": "مرحبًا!",
   "home": "الرئيسية",
-  
   "login": {
     "title": "تسجيل الدخول",
     "email_label": "البريد الإلكتروني",
@@ -13,7 +12,6 @@
     "signup_button": "إنشاء حساب",
     "forgot_password": "نسيت كلمة المرور؟"
   },
-  
   "signup": {
     "title": "إنشاء حساب",
     "username_label": "اسم المستخدم",
@@ -24,7 +22,6 @@
     "password_hint": "أدخل كلمة المرور",
     "signup_button": "إنشاء حساب"
   },
-  
   "onboarding": {
     "date_of_birth": "تاريخ الميلاد",
     "date_of_birth_hint": "اختر تاريخ ميلادك",
@@ -59,9 +56,9 @@
     "validation_diabetes_type_required": "يرجى اختيار نوع السكري",
     "validation_unit_required": "يرجى اختيار تفضيلات الوحدات",
     "validation_diagnosis_required": "يرجى إدخال مدة التشخيص",
-    "validation_treatment_required": "يرجى إدخال نوع العلاج"
+    "validation_treatment_required": "يرجى إدخال نوع العلاج",
+    "gender_other": "آخر"
   },
-  
   "dashboard": {
     "greeting": "مرحبًا، {name}",
     "glucose": "الجلوكوز",
@@ -69,7 +66,6 @@
     "see_details": "عرض التفاصيل",
     "you_are_fine": "أنت بخير"
   },
-  
   "health_cards": {
     "water": "الماء",
     "pills": "الأدوية",
@@ -77,7 +73,6 @@
     "carbs": "الكربوهيدرات",
     "insulin": "الأنسولين"
   },
-  
   "chart": {
     "blood_sugar": "سكر الدم",
     "before_meal": "قبل الوجبة",
@@ -88,7 +83,6 @@
     "daily_activity": "النشاط اليومي",
     "day": "يوم"
   },
-  
   "days": {
     "sat": "السبت",
     "sun": "الأحد",
@@ -98,7 +92,6 @@
     "thu": "الخميس",
     "fri": "الجمعة"
   },
-  
   "reminders": {
     "title": "التذكيرات",
     "check_glucose": "فحص مستوى الجلوكوز",
@@ -116,16 +109,13 @@
     "marked_not_done": "تم تحديد التذكير كغير مكتمل",
     "postponed": "تم تأجيل التذكير"
   },
-  
   "insights": {
     "title": "الإحصائيات"
   },
-  
   "chat": {
     "title": "الدردشة",
     "description": "it will be avialabe soon"
   },
-  
   "profile": {
     "title": "ملفي الشخصي",
     "my_profile": "ملفي الشخصي",
@@ -140,7 +130,6 @@
     "save_changes": "حفظ التغييرات",
     "profile_updated": "تم تحديث الملف الشخصي بنجاح"
   },
-  
   "diabetics_profile": {
     "title": "ملف مريض السكري",
     "diabetic_type": "نوع السكري",
@@ -155,7 +144,6 @@
     "treatment_insulin": "أنسولين",
     "updated": "تم تحديث ملف مريض السكري بنجاح"
   },
-  
   "settings": {
     "title": "الإعدادات",
     "theme": "المظهر",
@@ -171,13 +159,11 @@
     "language": "اللغة",
     "select_language": "اختر اللغة"
   },
-  
   "languages": {
     "english": "English",
     "french": "Français",
     "arabic": "العربية"
   },
-  
   "dialogs": {
     "delete_account_title": "حذف الحساب",
     "delete_account_message": "هل أنت متأكد من حذف حسابك؟ لا يمكن التراجع عن هذا الإجراء.",
@@ -192,7 +178,6 @@
     "logged_out": "تم تسجيل الخروج بنجاح",
     "logged_out_success": "تم تسجيل الخروج بنجاح"
   },
-  
   "errors": {
     "loading_error": "خطأ في تحميل البيانات",
     "field_required": "هذا الحقل مطلوب",
@@ -223,7 +208,6 @@
     "validation_error": "خطأ في التحقق",
     "please_fix_errors": "يرجى تصحيح الأخطاء قبل المتابعة"
   },
-  
   "units": {
     "mg_dl": "ملغ/ديسيلتر",
     "mmol_l": "مليمول/لتر",
@@ -233,7 +217,6 @@
     "units": "وحدات",
     "km": "كم"
   },
-  
   "addData": "إضافة بيانات",
   "selectType": "اختر النوع",
   "readingType": "نوع القراءة",
@@ -241,7 +224,6 @@
   "pleaseEnterValue": "الرجاء إدخال قيمة",
   "invalidValue": "قيمة غير صالحة",
   "add": "إضافة",
-  
   "addReminder": "إضافة تذكير",
   "reminderType": "نوع التذكير",
   "reminderTitle": "عنوان التذكير",
@@ -266,5 +248,46 @@
   "meal": "وجبة",
   "custom": "مخصص",
   "lowGlucose": "منخفض",
-  "highGlucose": "مرتفع"
+  "highGlucose": "مرتفع",
+  "aiInsights": "رؤى الذكاء الاصطناعي",
+  "askAboutDiabetes": "اسأل عن السكري",
+  "average": "المتوسط",
+  "averageGlucose": "متوسط السكر",
+  "bloodPressure": "ضغط الدم",
+  "calories": "السعرات الحرارية",
+  "chatWithAi": "تحدث مع الذكاء الاصطناعي",
+  "combination": "مزيج",
+  "confirmPassword": "تأكيد كلمة المرور",
+  "deleteReminder": "حذف التذكير",
+  "editReminder": "تعديل التذكير",
+  "exercise": "التمارين",
+  "glucoseTrends": "اتجاهات السكر",
+  "heartRate": "معدل ضربات القلب",
+  "loading": "جارٍ التحميل...",
+  "loginSuccess": "تم تسجيل الدخول بنجاح",
+  "lowRange": "النطاق المنخفض",
+  "monthlyReport": "التقرير الشهري",
+  "name": "الاسم",
+  "no": "لا",
+  "noData": "لا توجد بيانات",
+  "noMessages": "لا توجد رسائل بعد",
+  "noReminders": "لا توجد تذكيرات",
+  "none": "لا شيء",
+  "ok": "حسنًا",
+  "prediabetes": "ما قبل السكري",
+  "profileUpdateError": "تعذّر تحديث ملفك الشخصي",
+  "profileUpdateSuccess": "تم تحديث الملف الشخصي",
+  "retry": "إعادة المحاولة",
+  "selectTheme": "اختر المظهر",
+  "selectUnits": "اختر الوحدات",
+  "signupSuccess": "تم إنشاء الحساب",
+  "sleep": "النوم",
+  "startConversation": "ابدأ محادثة",
+  "steps": "الخطوات",
+  "to": "إلى",
+  "today": "اليوم",
+  "viewAll": "عرض الكل",
+  "weeklyReport": "التقرير الأسبوعي",
+  "years": "سنوات",
+  "yes": "نعم"
 }

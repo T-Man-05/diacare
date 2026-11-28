@@ -2,7 +2,6 @@
   "app_name": "DiaCare",
   "welcome": "Welcome!",
   "home": "Home",
-  
   "login": {
     "title": "Log In",
     "email_label": "Email Address",
@@ -13,7 +12,6 @@
     "signup_button": "Sign Up",
     "forgot_password": "Forgot your password?"
   },
-  
   "signup": {
     "title": "Sign Up",
     "username_label": "Username",
@@ -24,7 +22,6 @@
     "password_hint": "Enter your password",
     "signup_button": "Sign up"
   },
-  
   "onboarding": {
     "date_of_birth": "Date of birth",
     "date_of_birth_hint": "Select your date of birth",
@@ -59,9 +56,9 @@
     "validation_diabetes_type_required": "Please select your type of diabetes",
     "validation_unit_required": "Please select your unit preferences",
     "validation_diagnosis_required": "Please enter diagnosis duration",
-    "validation_treatment_required": "Please enter treatment type"
+    "validation_treatment_required": "Please enter treatment type",
+    "gender_other": "Other"
   },
-  
   "dashboard": {
     "greeting": "Hi, {name}",
     "glucose": "Glucose",
@@ -69,7 +66,6 @@
     "see_details": "See Details",
     "you_are_fine": "you are fine"
   },
-  
   "health_cards": {
     "water": "Water",
     "pills": "Pills",
@@ -77,7 +73,6 @@
     "carbs": "Carbs",
     "insulin": "Insulin"
   },
-  
   "chart": {
     "blood_sugar": "Blood Sugar",
     "before_meal": "Before Meal",
@@ -85,9 +80,9 @@
     "normal": "Normal",
     "above_normal": "Above Normal",
     "above_usual": "Above Usual",
-    "daily_activity": "Daily Activity"
+    "daily_activity": "Daily Activity",
+    "day": "Day"
   },
-  
   "days": {
     "sat": "Sat",
     "sun": "Sun",
@@ -97,7 +92,6 @@
     "thu": "Thu",
     "fri": "Fri"
   },
-  
   "reminders": {
     "title": "Reminder",
     "check_glucose": "Check Your Glucose Level",
@@ -115,16 +109,13 @@
     "marked_not_done": "Reminder marked as not done",
     "postponed": "Reminder postponed"
   },
-  
   "insights": {
     "title": "Insights"
   },
-  
   "chat": {
     "title": "Chat",
     "description": "it will be avialabe soon"
   },
-  
   "profile": {
     "title": "My Profile",
     "my_profile": "My Profile",
@@ -139,7 +130,6 @@
     "save_changes": "Save Changes",
     "profile_updated": "Profile updated successfully"
   },
-  
   "diabetics_profile": {
     "title": "Diabetics Profile",
     "diabetic_type": "Diabetic Type",
@@ -154,7 +144,6 @@
     "treatment_insulin": "Insulin",
     "updated": "Diabetic profile updated successfully"
   },
-  
   "settings": {
     "title": "Settings",
     "theme": "Theme",
@@ -170,13 +159,11 @@
     "language": "Language",
     "select_language": "Select Language"
   },
-  
   "languages": {
     "english": "English",
     "french": "Français",
     "arabic": "العربية"
   },
-  
   "dialogs": {
     "delete_account_title": "Delete Account",
     "delete_account_message": "Are you sure you want to delete your account? This action cannot be undone.",
@@ -191,7 +178,6 @@
     "logged_out": "Logged out successfully",
     "logged_out_success": "Logged out successfully"
   },
-  
   "errors": {
     "loading_error": "Error loading data",
     "field_required": "This field is required",
@@ -222,7 +208,6 @@
     "validation_error": "Validation error",
     "please_fix_errors": "Please fix the errors before continuing"
   },
-  
   "units": {
     "mg_dl": "mg/dL",
     "mmol_l": "mmol/L",
@@ -232,7 +217,6 @@
     "units": "units",
     "km": "km"
   },
-  
   "addData": "Add Data",
   "selectType": "Select Type",
   "readingType": "Reading Type",
@@ -240,7 +224,6 @@
   "pleaseEnterValue": "Please enter a value",
   "invalidValue": "Invalid value",
   "add": "Add",
-  
   "addReminder": "Add Reminder",
   "reminderType": "Reminder Type",
   "reminderTitle": "Reminder Title",
@@ -265,5 +248,46 @@
   "meal": "Meal",
   "custom": "Custom",
   "lowGlucose": "Low",
-  "highGlucose": "High"
+  "highGlucose": "High",
+  "aiInsights": "AI Insights",
+  "askAboutDiabetes": "Ask about diabetes",
+  "average": "Average",
+  "averageGlucose": "Average glucose",
+  "bloodPressure": "Blood pressure",
+  "calories": "Calories",
+  "chatWithAi": "Chat with AI",
+  "combination": "Combination",
+  "confirmPassword": "Confirm password",
+  "deleteReminder": "Delete reminder",
+  "editReminder": "Edit reminder",
+  "exercise": "Exercise",
+  "glucoseTrends": "Glucose trends",
+  "heartRate": "Heart rate",
+  "loading": "Loading...",
+  "loginSuccess": "Logged in successfully",
+  "lowRange": "Low range",
+  "monthlyReport": "Monthly report",
+  "name": "Name",
+  "no": "No",
+  "noData": "No data",
+  "noMessages": "No messages yet",
+  "noReminders": "No reminders",
+  "none": "None",
+  "ok": "OK",
+  "prediabetes": "Prediabetes",
+  "profileUpdateError": "Could not update your profile",
+  "profileUpdateSuccess": "Profile updated",
+  "retry": "Retry",
+  "selectTheme": "Select theme",
+  "selectUnits": "Select units",
+  "signupSuccess": "Account created",
+  "sleep": "Sleep",
+  "startConversation": "Start a conversation",
+  "steps": "Steps",
+  "to": "to",
+  "today": "Today",
+  "viewAll": "View all",
+  "weeklyReport": "Weekly report",
+  "years": "years",
+  "yes": "Yes"
 }
