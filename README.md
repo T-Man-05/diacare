@@ -7,7 +7,17 @@
 ![Flutter](https://img.shields.io/badge/Flutter-3-02569B)
 ![Django 5](https://img.shields.io/badge/Django-5-092E20)
 
-**Screenshots:** to be added. They have to be captured from the running app, and the environment used to prepare this release had no Flutter SDK, so none are included rather than faked.
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/login.png" width="19%" alt="Login screen">
+  <img src="docs/images/home.png" width="19%" alt="Dashboard with glucose, reminder, health cards and chart">
+  <img src="docs/images/reminders.png" width="19%" alt="Reminders list">
+  <img src="docs/images/insights.png" width="19%" alt="Insights charts">
+  <img src="docs/images/profile.png" width="19%" alt="Profile and settings menu">
+</p>
+
+Captured from the Flutter web build running against a local backend, signed in as a demo account with a few sample readings and reminders. The Android build is the primary target, so spacing and system UI differ slightly on a phone.
 
 **Live demo:** not deployed yet. See [Deployment](#deployment).
 
@@ -95,10 +105,10 @@ Interactive documentation: `/api/docs/` (OpenAPI schema at `/api/schema/`).
 
 ```bash
 cd backend && ruff check . && ruff format --check . && pytest      # 41 tests
-flutter analyze && flutter test                                      # 3 test files (cubit, cache, login page)
+flutter analyze && flutter test                                      # 29 tests (cubit, cache, login page, translation keys)
 ```
 
-The backend result is measured locally. The Flutter checks run in CI on every push.
+Both suites were run locally and run in CI on every push.
 
 ## Project structure
 

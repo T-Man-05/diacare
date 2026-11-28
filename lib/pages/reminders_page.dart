@@ -53,8 +53,14 @@ class _RemindersPageState extends State<RemindersPage> {
         _isLoading = false;
       });
 
-      // Schedule alarms for all enabled, non-completed reminders
-      await _scheduleAlarmsForReminders();
+      // Schedule alarms for all enabled, non-completed reminders. A failure here
+      // (for example on a platform without local notifications) must not hide
+      // the reminders that were loaded.
+      try {
+        await _scheduleAlarmsForReminders();
+      } catch (e) {
+        debugPrint('Could not schedule reminder alarms: $e');
+      }
     } catch (e) {
       debugPrint('Error loading reminders: $e');
       setState(() {
