@@ -13,6 +13,7 @@
 /// ============================================================================
 
 import 'package:flutter/material.dart';
+import 'config/api_config.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'pages/login.dart';
@@ -33,7 +34,10 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize the service locator with AppDataSource 
+  // Restore the server address the user chose in the app, if any.
+  await ApiConfig.load();
+
+  // Initialize the service locator with AppDataSource
   await setupServiceLocator();
 
   // Initialize alarm notification service

@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.x'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test
+      - name: Build the release APK
+        run: flutter build apk --release
+      - name: Name the file and write its checksum
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          cp build/app/outputs/flutter-apk/app-release.apk "diacare-${version}.apk"
+          sha256sum "diacare-${version}.apk" > "diacare-${version}.apk.sha256"
+          cat "diacare-${version}.apk.sha256"
+      - name: Attach to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --title "DiaCare ${version}" \
+              --notes "Android APK for DiaCare ${version}. It is signed with the Flutter debug key, so Android will ask you to allow installs from this source. The app needs a DiaCare server: set its address on the login screen under Server address. See the README for how to run the backend."
+          fi
+          gh release upload "$GITHUB_REF_NAME" "diacare-${version}.apk" "diacare-${version}.apk.sha256" --clobber

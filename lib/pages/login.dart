@@ -20,6 +20,7 @@ import '../data/service_locator.dart';
 import '../domain/app_data_source.dart';
 import '../domain/inputs/inputs.dart';
 import '../l10n/app_localizations.dart';
+import '../widgets/server_settings_dialog.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -435,7 +436,9 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 16),
               TextButton(
                 onPressed: () {
-                  // TODO: Implement forgot password
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(l10n.passwordResetUnavailable)),
+                  );
                 },
                 child: Text(
                   l10n.forgotPassword,
@@ -447,6 +450,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     fontSize: 14,
                   ),
                 ),
+              ),
+              TextButton.icon(
+                onPressed: () => showServerSettingsDialog(context),
+                icon: const Icon(Icons.dns_outlined, size: 18),
+                label: Text(l10n.serverAddress),
+                style: TextButton.styleFrom(
+                    foregroundColor: AppColors.textSecondary),
               ),
             ],
           ),

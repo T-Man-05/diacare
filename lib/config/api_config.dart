@@ -6,11 +6,14 @@
 /// Update baseUrl based on your development environment
 /// ============================================================================
 
-import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ApiConfig {
   /// Value passed at build time: `--dart-define=API_BASE_URL=https://api.example.com/api/v1`.
-  static const String _configuredBaseUrl = String.fromEnvironment('API_BASE_URL');
+  static const String _configuredBaseUrl =
+      String.fromEnvironment('API_BASE_URL');
 
   /// Base URL for the Django REST API.
   ///
@@ -18,6 +21,8 @@ class ApiConfig {
   /// on the development machine: `localhost` for web, desktop and iOS simulators,
   /// and `10.0.2.2` (the host alias) for the Android emulator.
   static String get baseUrl {
+    final chosen = _serverOverride;
+    if (chosen != null) return chosen;
     final configured = _configuredBaseUrl.trim();
     if (configured.isNotEmpty) {
       // Endpoints already start with '/', so drop any trailing slash.
@@ -27,6 +32,48 @@ class ApiConfig {
       return 'http://10.0.2.2:8000/api/v1';
     }
     return 'http://localhost:8000/api/v1';
+  }
+
+  static const String _serverKey = 'api_server_url';
+  static String? _serverOverride;
+
+  /// The server address chosen inside the app, or null when the default is used.
+  static String? get serverOverride => _serverOverride;
+
+  /// Loads the server address the user saved in the app. Call once at start-up.
+  static Future<void> load() async {
+    final prefs = await SharedPreferences.getInstance();
+    _serverOverride = normalizeServerUrl(prefs.getString(_serverKey) ?? '');
+  }
+
+  /// Saves [input] as the server address, or clears it when [input] is empty.
+  /// Returns false when the address is not a valid http(s) address.
+  static Future<bool> setServer(String input) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (input.trim().isEmpty) {
+      await prefs.remove(_serverKey);
+      _serverOverride = null;
+      return true;
+    }
+    final normalized = normalizeServerUrl(input);
+    if (normalized == null) return false;
+    await prefs.setString(_serverKey, normalized);
+    _serverOverride = normalized;
+    return true;
+  }
+
+  /// Turns `192.168.1.20:8000` or `https://api.example.com` into a full API
+  /// base URL ending in `/api/v1`. Returns null when the input is not usable.
+  static String? normalizeServerUrl(String input) {
+    var value = input.trim();
+    if (value.isEmpty) return null;
+    if (!value.contains('://')) value = 'http://$value';
+    final uri = Uri.tryParse(value);
+    if (uri == null || !uri.hasAuthority || uri.host.isEmpty) return null;
+    if (uri.scheme != 'http' && uri.scheme != 'https') return null;
+    var path = uri.path.replaceAll(RegExp(r'/+$'), '');
+    if (!path.contains('/api/')) path = '$path/api/v1';
+    return '${uri.scheme}://${uri.authority}$path';
   }
 
   /// API endpoints
@@ -53,10 +100,11 @@ class ApiConfig {
   static const String reminders = '/reminders/';
   static const String remindersUpcoming = '/reminders/upcoming/';
 
-  static const String chat = '/chat/';  // POST to send message
+  static const String chat = '/chat/'; // POST to send message
   static const String chatHistory = '/chat/history/';
   static const String chatSessions = '/chat/sessions/';
-  static const String chatDeleteSession = '/chat/sessions/';  // DELETE with session_id in path
+  static const String chatDeleteSession =
+      '/chat/sessions/'; // DELETE with session_id in path
 
   /// JWT token expiry times
   static const Duration accessTokenExpiry = Duration(minutes: 15);

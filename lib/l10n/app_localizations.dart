@@ -312,6 +312,12 @@ class AppLocalizations {
   String get error => translate('errors.loading_error');
   String get retry => translate('retry');
   String get noData => translate('noData');
+  String get serverAddress => translate('serverAddress');
+  String get serverAddressHint => translate('serverAddressHint');
+  String get serverAddressInvalid => translate('serverAddressInvalid');
+  String get serverCurrent => translate('serverCurrent');
+  String get serverUseDefault => translate('serverUseDefault');
+  String get passwordResetUnavailable => translate('passwordResetUnavailable');
   String get viewAll => translate('viewAll');
   String get done => translate('reminders.done');
   String get none => translate('none');

@@ -289,5 +289,11 @@
   "viewAll": "View all",
   "weeklyReport": "Weekly report",
   "years": "years",
-  "yes": "Yes"
+  "yes": "Yes",
+  "serverAddress": "Server address",
+  "serverAddressHint": "Enter the address of your DiaCare server, for example http://192.168.1.20:8000.",
+  "serverAddressInvalid": "Enter a valid http or https address",
+  "serverCurrent": "Current",
+  "serverUseDefault": "Use default",
+  "passwordResetUnavailable": "Password reset is not available yet. Ask your administrator."
 }

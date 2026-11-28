@@ -289,5 +289,11 @@
   "viewAll": "Voir tout",
   "weeklyReport": "Rapport hebdomadaire",
   "years": "ans",
-  "yes": "Oui"
+  "yes": "Oui",
+  "serverAddress": "Adresse du serveur",
+  "serverAddressHint": "Saisissez l'adresse de votre serveur DiaCare, par exemple http://192.168.1.20:8000.",
+  "serverAddressInvalid": "Saisissez une adresse http ou https valide",
+  "serverCurrent": "Actuel",
+  "serverUseDefault": "Par défaut",
+  "passwordResetUnavailable": "La réinitialisation du mot de passe n'est pas encore disponible. Contactez votre administrateur."
 }
