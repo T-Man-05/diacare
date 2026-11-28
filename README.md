@@ -23,6 +23,8 @@
 
 Captured from the Flutter web build running against a local backend, signed in as a demo account with a few sample readings and reminders. The Android build is the primary target, so spacing and system UI differ slightly on a phone.
 
+**Website:** <https://benali-islam.github.io/diacare-site/>
+
 **Download:** the Android APK is on the [Releases](https://github.com/T-Man-05/diacare/releases/latest) page. There is no hosted demo: the app needs a DiaCare server, and you set its address on the login screen (see [Getting started](#getting-started)).
 
 ## About
